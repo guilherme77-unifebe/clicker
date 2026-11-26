@@ -1,0 +1,174 @@
+:root {
+  --bg: #f6efe6;
+  --panel: #fff9f0;
+  --ink: #3b2a1a;
+  --mut: #8a7560;
+  --acc: #c4783a;
+  --line: #e3d3bf;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1610;
+    --panel: #2a2018;
+    --ink: #f3e6d4;
+    --mut: #a89580;
+    --acc: #e8954f;
+    --line: #3d3024;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1610;
+  --panel: #2a2018;
+  --ink: #f3e6d4;
+  --mut: #a89580;
+  --acc: #e8954f;
+  --line: #3d3024;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.hero {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#count {
+  font-size: 32px;
+  font-weight: 700;
+}
+#cps {
+  color: var(--mut);
+  margin-bottom: 8px;
+}
+#cookie {
+  font-size: 140px;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.05s;
+}
+#cookie:active {
+  transform: scale(0.92);
+}
+.pop {
+  position: absolute;
+  font-weight: 700;
+  color: var(--acc);
+  pointer-events: none;
+  animation: up 0.9s forwards;
+}
+@keyframes up {
+  to {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+.item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.item:not(:disabled):hover {
+  border-color: var(--acc);
+}
+.ic {
+  font-size: 28px;
+  width: 36px;
+  text-align: center;
+}
+.nm {
+  font-weight: 600;
+}
+.sub {
+  font-size: 12px;
+  color: var(--mut);
+}
+.own {
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.up {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 13px;
+}
+#ups {
+  display: grid;
+  gap: 8px;
+}
+.foot {
+  grid-column: 1/-1;
+  text-align: center;
+}
+.foot button {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--mut);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+ /* espada no lugar do mouse, só quando passar em cima do zombie */
+#cookie {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='26' font-size='26'>🗡️</text></svg>") 4 4, pointer;
+}

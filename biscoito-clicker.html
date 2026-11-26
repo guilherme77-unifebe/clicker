@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biscoito Clicker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div style="display:grid;gap:16px;align-content:start">
+
+  <section class="hero" id="hero">
+    <div id="contador">0 biscoitos</div>
+    <div id="porSegundo">por segundo: 0</div>
+    <button id="cookie" onclick="clicarBiscoito()">🧟</button>
+  </section>
+
+  <section>
+    <h2>Melhorias</h2>
+    <div id="ups">
+      <button class="item" id="btnDedo" onclick="comprarDedo()">
+        <span class="ic">☝️</span>
+        <span><div class="nm">Dedo reforçado</div><div class="sub">Cada clique rende ×2 · Custo: 100</div></span>
+      </button>
+      <button class="item" id="btnMelCursor" onclick="comprarMelCursor()">
+        <span class="ic">👆</span>
+        <span><div class="nm">Cursor melhorado</div><div class="sub">Cursor produz ×2 · Custo: 150</div></span>
+      </button>
+      <button class="item" id="btnMelVovo" onclick="comprarMelVovo()">
+        <span class="ic">👵</span>
+        <span><div class="nm">Vovó com rolo de massa</div><div class="sub">Vovó produz ×2 · Custo: 1.000</div></span>
+      </button>
+      <button class="item" id="btnMelFazenda" onclick="comprarMelFazenda()">
+        <span class="ic">🌾</span>
+        <span><div class="nm">Fazenda adubada</div><div class="sub">Fazenda produz ×2 · Custo: 11.000</div></span>
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<section>
+  <h2>Construções</h2>
+  <div id="blds">
+    <button class="item" id="btnCursor" onclick="comprarCursor()">
+      <span class="ic">👆</span>
+      <span><div class="nm">Cursor</div><div class="sub" id="subCursor"></div></span>
+      <span class="own" id="txtCursor">0</span>
+    </button>
+    <button class="item" id="btnVovo" onclick="comprarVovo()">
+      <span class="ic">👵</span>
+      <span><div class="nm">Vovó</div><div class="sub" id="subVovo"></div></span>
+      <span class="own" id="txtVovo">0</span>
+    </button>
+    <button class="item" id="btnFazenda" onclick="comprarFazenda()">
+      <span class="ic">🌾</span>
+      <span><div class="nm">Fazenda</div><div class="sub" id="subFazenda"></div></span>
+      <span class="own" id="txtFazenda">0</span>
+    </button>
+    <button class="item" id="btnMina" onclick="comprarMina()">
+      <span class="ic">⛏️</span>
+      <span><div class="nm">Mina</div><div class="sub" id="subMina"></div></span>
+      <span class="own" id="txtMina">0</span>
+    </button>
+  </div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
